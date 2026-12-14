@@ -1,0 +1,142 @@
+# Edge / error cases: wrong menu choice, letters, empty input, wrong unit number, negative value,
+# value too large, below absolute zero, absolute zero itself, same unit, rounding of half-way values
+# Command: java -cp out Main   (user input shown after each prompt)
+
+==================================================
+              UNIT CONVERTER SUITE
+     Length | Weight | Temperature | Currency
+==================================================
+
+------------------ MAIN MENU ------------------
+  1. Length       (m, ft, km, mile)
+  2. Weight       (kg, lb, g)
+  3. Temperature  (C, F, K)
+  4. Currency     (INR, USD, EUR, GBP)
+  0. Exit
+-----------------------------------------------
+Enter your choice: 9
+  Out of range. Enter a value between 0 and 4.
+Enter your choice: abc
+  Invalid input 'abc'. Please enter a whole number.
+Enter your choice: 
+  Invalid input ''. Please enter a whole number.
+Enter your choice: 1
+
+--- LENGTH CONVERSION ---
+  1. Metre (m)
+  2. Foot (ft)
+  3. Kilometre (km)
+  4. Mile (mile)
+Convert FROM (1-4): 5
+  Out of range. Enter a value between 1 and 4.
+Convert FROM (1-4): 1
+Convert TO   (1-4): 2
+Enter value in m: xyz
+  Invalid input 'xyz'. Please enter a number such as 25 or 12.5.
+Enter value in m: 12.5.3
+  Invalid input '12.5.3'. Please enter a number such as 25 or 12.5.
+Enter value in m: -3
+  Negative values are not allowed. Enter a value between 0 and 100000.
+Enter value in m: 200000
+  Too large. Enter a value between 0 and 100000.
+Enter value in m: 2.5
+
+  RESULT: 2.5 m  =  8.2021 ft
+  Conversions done so far: 1
+
+------------------ MAIN MENU ------------------
+  1. Length       (m, ft, km, mile)
+  2. Weight       (kg, lb, g)
+  3. Temperature  (C, F, K)
+  4. Currency     (INR, USD, EUR, GBP)
+  0. Exit
+-----------------------------------------------
+Enter your choice: 3
+
+--- TEMPERATURE CONVERSION ---
+  1. Celsius (C)
+  2. Fahrenheit (F)
+  3. Kelvin (K)
+Convert FROM (1-3): 2
+Convert TO   (1-3): 3
+Enter value in F: -500
+  Below absolute zero. Enter a value between -459.67 and 100000.
+Enter value in F: -459.67
+
+  RESULT: -459.67 F  =  0.00 K
+  Conversions done so far: 2
+
+------------------ MAIN MENU ------------------
+  1. Length       (m, ft, km, mile)
+  2. Weight       (kg, lb, g)
+  3. Temperature  (C, F, K)
+  4. Currency     (INR, USD, EUR, GBP)
+  0. Exit
+-----------------------------------------------
+Enter your choice: 3
+
+--- TEMPERATURE CONVERSION ---
+  1. Celsius (C)
+  2. Fahrenheit (F)
+  3. Kelvin (K)
+Convert FROM (1-3): 3
+Convert TO   (1-3): 1
+Enter value in K: 0
+
+  RESULT: 0 K  =  -273.15 C
+  Conversions done so far: 3
+
+------------------ MAIN MENU ------------------
+  1. Length       (m, ft, km, mile)
+  2. Weight       (kg, lb, g)
+  3. Temperature  (C, F, K)
+  4. Currency     (INR, USD, EUR, GBP)
+  0. Exit
+-----------------------------------------------
+Enter your choice: 2
+
+--- WEIGHT CONVERSION ---
+  1. Kilogram (kg)
+  2. Pound (lb)
+  3. Gram (g)
+Convert FROM (1-3): 2
+Convert TO   (1-3): 2
+Enter value in lb: 7.5
+
+  RESULT: 7.5 lb  =  7.5000 lb
+  (Same unit chosen for FROM and TO, so the value does not change.)
+  Conversions done so far: 4
+
+------------------ MAIN MENU ------------------
+  1. Length       (m, ft, km, mile)
+  2. Weight       (kg, lb, g)
+  3. Temperature  (C, F, K)
+  4. Currency     (INR, USD, EUR, GBP)
+  0. Exit
+-----------------------------------------------
+Enter your choice: 4
+
+--- CURRENCY CONVERSION ---
+  1. Indian Rupee (INR)
+  2. US Dollar (USD)
+  3. Euro (EUR)
+  4. British Pound (GBP)
+  Fixed rates: 1 USD = 85.00 INR, 1 EUR = 92.00 INR, 1 GBP = 108.00 INR
+Convert FROM (1-4): 2
+Convert TO   (1-4): 4
+Enter value in USD: 7.452
+
+  RESULT: 7.452 USD  =  5.87 GBP
+  Conversions done so far: 5
+
+------------------ MAIN MENU ------------------
+  1. Length       (m, ft, km, mile)
+  2. Weight       (kg, lb, g)
+  3. Temperature  (C, F, K)
+  4. Currency     (INR, USD, EUR, GBP)
+  0. Exit
+-----------------------------------------------
+Enter your choice: 0
+
+Total conversions done: 5
+Thank you for using Unit Converter Suite!
