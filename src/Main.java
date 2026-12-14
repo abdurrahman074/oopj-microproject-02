@@ -2,32 +2,16 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Scanner;
 
-/**
- * Unit Converter Suite - OOP with Java (1BCS302) Micro-Project, Statement 1.
- *
- * Menu-driven console program that converts values between units in four
- * categories: length (m/ft/km/mile), weight (kg/lb/g), temperature (C/F/K)
- * and currency (INR/USD/EUR/GBP at fixed rates). The user picks a category,
- * the unit to convert FROM and the unit to convert TO, enters a value and
- * gets the result. The menu repeats until the user chooses Exit.
- *
- * Compile and run (from the repository folder):
- *   javac -d out src/*.java
- *   java -cp out Main
- */
 public class Main {
-
-    // Category codes used by the main menu
     public static final int LENGTH = 1;
     public static final int WEIGHT = 2;
     public static final int TEMPERATURE = 3;
     public static final int CURRENCY = 4;
 
-    // Largest value the user may enter, so every answer stays exact to the decimals shown
     public static final double MAX_VALUE = 100_000.0;
 
     private static final Scanner SC = new Scanner(System.in);
-    private static int conversionCount = 0;   // how many conversions were done in this run
+    private static int conversionCount = 0;
 
     public static void main(String[] args) {
         System.out.println("==================================================");
@@ -36,9 +20,9 @@ public class Main {
         System.out.println("==================================================");
 
         int choice;
-        do {                                       // menu repeats until the user exits
+        do {
             printMainMenu();
-            choice = (int) readWholeNumber("Enter your choice: ", 0, 4);   // long -> int cast
+            choice = (int) readWholeNumber("Enter your choice: ", 0, 4);
             switch (choice) {
                 case LENGTH:
                 case WEIGHT:
@@ -65,7 +49,6 @@ public class Main {
         System.out.println("-----------------------------------------------");
     }
 
-    /** Asks for the two units and the value, then prints the converted result. */
     private static void runConverter(int category) {
         int count = unitCount(category);
 
@@ -103,8 +86,6 @@ public class Main {
         System.out.println("  Conversions done so far: " + conversionCount);
     }
 
-    // ---------- small helper methods that pick the right converter class ----------
-
     private static String categoryName(int category) {
         switch (category) {
             case LENGTH:      return "Length";
@@ -136,7 +117,7 @@ public class Main {
         switch (category) {
             case LENGTH:      return LengthConverter.unitSymbol(unit);
             case WEIGHT:      return WeightConverter.unitSymbol(unit);
-            case TEMPERATURE: return String.valueOf(TemperatureConverter.unitLetter(unit));   // char -> String
+            case TEMPERATURE: return String.valueOf(TemperatureConverter.unitLetter(unit));
             default:          return CurrencyConverter.unitSymbol(unit);
         }
     }
@@ -150,7 +131,6 @@ public class Main {
         }
     }
 
-    /** Smallest value allowed: absolute zero for temperature, 0 for everything else. */
     private static double minimumValue(int category, int unit) {
         if (category == TEMPERATURE) {
             return TemperatureConverter.minimumValue(unit);
@@ -158,7 +138,6 @@ public class Main {
         return 0.0;
     }
 
-    /** Money and temperature are shown with 2 decimals, length and weight with 4. */
     private static int decimalPlaces(int category) {
         switch (category) {
             case TEMPERATURE:
@@ -169,38 +148,22 @@ public class Main {
         }
     }
 
-    // ---------- formatting ----------
-
-    /**
-     * Rounds a value to the given number of decimal places and turns it into text.
-     * A double cannot store most decimals exactly (5.865 is really 5.86499999...),
-     * so the value is first rounded to 6 extra decimal places to remove that tiny
-     * error, and then rounded "half up" like we do by hand (5.865 becomes 5.87).
-     */
     private static String format(double value, int places) {
         BigDecimal number = BigDecimal.valueOf(value).setScale(places + 6, RoundingMode.HALF_UP);
         return number.setScale(places, RoundingMode.HALF_UP).toPlainString();
     }
 
-    /** Shows the value the user typed, without extra zeros (12.50 is shown as 12.5). */
     private static String showInput(double value) {
         return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
     }
 
-    /** Shows a limit without ".0" when it is a whole number, e.g. 0 or 100000. */
     private static String plain(double value) {
-        if (value == (long) value) {               // double -> long cast drops the decimal part
+        if (value == (long) value) {
             return String.valueOf((long) value);
         }
         return String.valueOf(value);
     }
 
-    // ---------- input reading and validation ----------
-
-    /**
-     * Reads a whole number between min and max. Keeps asking until the input is
-     * valid, so letters, decimals or out-of-range values never crash the program.
-     */
     private static long readWholeNumber(String prompt, long min, long max) {
         while (true) {
             System.out.print(prompt);
@@ -209,7 +172,7 @@ public class Main {
                 System.out.println("  Invalid input '" + text + "'. Please enter a whole number.");
                 continue;
             }
-            if (text.length() > 10) {              // far longer than any menu number
+            if (text.length() > 10) {
                 System.out.println("  Out of range. Enter a value between " + min + " and " + max + ".");
                 continue;
             }
@@ -222,10 +185,6 @@ public class Main {
         }
     }
 
-    /**
-     * Reads a decimal number between min and max. Keeps asking until the input is
-     * valid. belowMinimumNote explains why a too-small value is rejected.
-     */
     private static double readDecimal(String prompt, double min, double max, String belowMinimumNote) {
         while (true) {
             System.out.print(prompt);
@@ -249,7 +208,6 @@ public class Main {
         }
     }
 
-    /** Reads one line of input; ends the program cleanly if the input has finished. */
     private static String readLine() {
         if (!SC.hasNextLine()) {
             System.out.println();
@@ -259,7 +217,6 @@ public class Main {
         return SC.nextLine().trim();
     }
 
-    /** True if text is an optional '-' followed by one or more digits. */
     private static boolean isWholeNumber(String text) {
         if (text.isEmpty() || text.equals("-")) {
             return false;
@@ -273,7 +230,6 @@ public class Main {
         return true;
     }
 
-    /** True if text is an optional '-', digits, and at most one decimal point (e.g. 12.5). */
     private static boolean isDecimalNumber(String text) {
         int startIndex = (!text.isEmpty() && text.charAt(0) == '-') ? 1 : 0;
         int digits = 0;
